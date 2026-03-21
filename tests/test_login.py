@@ -1,6 +1,6 @@
 import requests
 import allure
-from ..data import URL
+from ..data import *
 
 
 class TestLogin:
@@ -28,5 +28,5 @@ class TestLogin:
         response = requests.post(f"{URL.url_stellarburgers}{URL.api_login}", data=payload)
         
         assert response.status_code == 401
-        assert response.text == '{"success":false,"message":"email or password are incorrect"}'
+        assert response.text == Responses.text_401_incorrect_data
         

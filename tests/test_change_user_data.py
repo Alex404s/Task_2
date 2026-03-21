@@ -1,6 +1,6 @@
 import requests
 import allure
-from ..data import URL
+from ..data import *
 from ..helpers import *
 
 
@@ -69,7 +69,7 @@ class TestChangeUserData:
                                                  data= payload)        
 
         assert response.status_code == 401        
-        assert response.text == '{"success":false,"message":"You should be authorised"}'
+        assert response.text == Responses.text_401_need_auth
 
 
     @allure.title('Проверка неуспешного изменения пароля у неавторизованного пользователя')
@@ -83,7 +83,7 @@ class TestChangeUserData:
                                                  data= payload)        
 
         assert response.status_code == 401        
-        assert response.text == '{"success":false,"message":"You should be authorised"}'
+        assert response.text == Responses.text_401_need_auth
 
 
     @allure.title('Проверка неуспешного изменения имени у неавторизованного пользователя')
@@ -97,7 +97,7 @@ class TestChangeUserData:
                                                  data= payload)        
 
         assert response.status_code == 401        
-        assert response.text == '{"success":false,"message":"You should be authorised"}'
+        assert response.text == Responses.text_401_need_auth
     
 
 

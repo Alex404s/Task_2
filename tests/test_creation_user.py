@@ -1,7 +1,7 @@
 import requests
 import allure
 from ..helpers import *
-from ..data import URL
+from ..data import *
 
 
 class TestCreationUser:
@@ -36,7 +36,7 @@ class TestCreationUser:
         response = requests.post(f"{URL.url_stellarburgers}{URL.api_register}", data=payload)
 
         assert response.status_code == 403
-        assert response.text == '{"success":false,"message":"User already exists"}' 
+        assert response.text == Responses.text_403_already_exists 
 
 
     @allure.title('Проверка создать пользователя и не заполнить одно из обязательных полей')
@@ -50,7 +50,7 @@ class TestCreationUser:
         response = requests.post(f"{URL.url_stellarburgers}{URL.api_register}", data=payload)
         
         assert response.status_code == 403
-        assert response.text == '{"success":false,"message":"Email, password and name are required fields"}'
+        assert response.text == Responses.text_403_required_fields
 
 
 

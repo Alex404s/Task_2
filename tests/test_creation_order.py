@@ -1,7 +1,7 @@
 import requests
 import allure
 from ..helpers import *
-from ..data import URL
+from ..data import *
 
 class TestCreationOrder:
     @allure.title('Проверка создания заказа с ингредиентами авторизованным пользователем')
@@ -40,7 +40,7 @@ class TestCreationOrder:
         response = requests.post(f"{URL.url_stellarburgers}{URL.api_orders}", data=payload)              
         
         assert response.status_code == 400
-        assert response.text == '{"success":false,"message":"Ingredient ids must be provided"}'
+        assert response.text == Responses.text_400_id_must_provided
 
     
     @allure.title('Проверка создания заказа с неправильным хэшом')
@@ -70,6 +70,6 @@ class TestCreationOrder:
         response = requests.get(f"{URL.url_stellarburgers}{URL.api_orders}")               
         
         assert response.status_code == 401
-        assert response.text == '{"success":false,"message":"You should be authorised"}'
+        assert response.text == Responses.text_401_need_auth
         
        
