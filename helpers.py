@@ -4,6 +4,7 @@ import allure
 import requests
 from .data import URL
 
+
 @allure.title('Генератор рандомной строки')
 def generate_random_string(length):
         letters = string.ascii_lowercase
@@ -15,22 +16,6 @@ def generate_random_string(length):
 def generate_random_email(length):
         random_email = f"{generate_random_string(length)}@{"yandex.ru"}"        
         return random_email
-
-
-@allure.title('Удаление пользователя')
-def delete_user(accessToken):
-        response_del = requests.delete(f"{URL.url_stellarburgers}{URL.api_user}", headers={'Authorization': accessToken})
-        return response_del
-
-
-@allure.title('Авторизпция пользователя')
-def login_user(email, password):
-        payload = {
-                "email": email,
-                "password": password   
-                }        
-        response = requests.post(f"{URL.url_stellarburgers}{URL.api_login}", data=payload)
-        return response
 
 
 @allure.title('Создание пользователя и возврат данных авторизации')

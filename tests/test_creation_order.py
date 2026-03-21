@@ -1,18 +1,15 @@
-import requests
 import allure
 from ..helpers import *
 from ..data import *
 
 class TestCreationOrder:
     @allure.title('Проверка создания заказа с ингредиентами авторизованным пользователем')
-    def test_create_order_auth_user_with_ingredient_success(self, new_user_with_post_delete):        
+    def test_create_order_auth_user_with_ingredient_success(self, new_user_with_post_delete, api_client):        
         ingredient_id = get_ingredient_id(1)
         payload = {
             "ingredients": ingredient_id
-        }       
-        response = requests.post(f"{URL.url_stellarburgers}{URL.api_orders}",
-                                 headers={'Authorization': new_user_with_post_delete[0]['accessToken']},
-                                 data=payload)
+        }
+        response = api_client.post_request_order(payload, new_user_with_post_delete[0]['accessToken']) 
         response_text = response.json()        
         
         assert response.status_code == 200
@@ -20,12 +17,12 @@ class TestCreationOrder:
 
     
     @allure.title('Проверка создания заказа с ингредиентом неавторизованным пользователем')
-    def test_create_order_non_auth_user_with_ingredient_success(self):        
+    def test_create_order_non_auth_user_with_ingredient_success(self, api_client):        
         ingredient_id = get_ingredient_id(1)
         payload = {
             "ingredients": ingredient_id
-        }       
-        response = requests.post(f"{URL.url_stellarburgers}{URL.api_orders}", data=payload)
+        } 
+        response = api_client.post_request_order(payload) 
         response_text = response.json()        
         
         assert response.status_code == 200
@@ -33,32 +30,31 @@ class TestCreationOrder:
 
     
     @allure.title('Проверка создания заказа без ингредиентов')
-    def test_create_order_without_ingredient_fail(self):       
+    def test_create_order_without_ingredient_fail(self, api_client):       
         payload = {
             "ingredients": ''
-        }       
-        response = requests.post(f"{URL.url_stellarburgers}{URL.api_orders}", data=payload)              
+        }
+        response = api_client.post_request_order(payload)                      
         
         assert response.status_code == 400
         assert response.text == Responses.text_400_id_must_provided
 
     
     @allure.title('Проверка создания заказа с неправильным хэшом')
-    def test_create_order_with_wrong_hash_fail(self):       
+    def test_create_order_with_wrong_hash_fail(self, api_client):       
         payload = {
             "ingredients": '2342342'
         }       
-        response = requests.post(f"{URL.url_stellarburgers}{URL.api_orders}", data=payload)              
+        response = api_client.post_request_order(payload)             
        
         assert response.status_code == 500
         assert "Internal Server Error" in response.text
 
     
     @allure.title('Проверка успешного получения заказов авторизованного пользователя')
-    def test_get_order_list_auth_user_success(self, new_user_with_post_delete):        
+    def test_get_order_list_auth_user_success(self, new_user_with_post_delete, api_client):        
 
-        response = requests.get(f"{URL.url_stellarburgers}{URL.api_orders}",
-                                 headers={'Authorization': new_user_with_post_delete[0]['accessToken']})
+        response = api_client.get_request_order_list(new_user_with_post_delete[0]['accessToken'])        
         response_text = response.json()        
         
         assert response.status_code == 200
@@ -66,8 +62,8 @@ class TestCreationOrder:
 
 
     @allure.title('Проверка неуспешного получения заказов неавторизованного пользователя')
-    def test_get_order_list_non_auth_user_fail(self):       
-        response = requests.get(f"{URL.url_stellarburgers}{URL.api_orders}")               
+    def test_get_order_list_non_auth_user_fail(self, api_client):       
+        response = api_client.get_request_order_list()               
         
         assert response.status_code == 401
         assert response.text == Responses.text_401_need_auth
