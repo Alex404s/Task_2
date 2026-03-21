@@ -4,11 +4,11 @@ from .api_client import ApiClient
 
 
 @pytest.fixture()
-def new_user_with_post_delete(api_client):
+def new_user_with_post_delete():
     login_pass = new_user()
         
     yield login_pass    
-   
+    api_client = ApiClient()
     api_client.delete_request(login_pass[0]["accessToken"])
 
 
